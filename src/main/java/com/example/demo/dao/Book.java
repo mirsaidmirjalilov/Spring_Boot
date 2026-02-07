@@ -9,6 +9,6 @@ import lombok.*;
 @AllArgsConstructor
 public class Book {
     private Integer id;
-    private String title;
+    private String name;
     private String author;
 }
