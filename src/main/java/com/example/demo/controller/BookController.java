@@ -1,10 +1,8 @@
 package com.example.demo.controller;
 
-import com.example.demo.dto.BookCreateDto;
-import org.springframework.beans.factory.annotation.Value;
+import com.example.demo.dto.BookCreateDTO;
 /// import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -19,12 +17,12 @@ public class BookController {
 //    }
     @GetMapping("/book/create")
     public String createBookPage() {
-        return "createBook";
+        return "create-book";
     }
 
     @PostMapping("/book/create")
     @ResponseBody
-    public String createBook(@ModelAttribute BookCreateDto bookCreateDto) {
+    public String createBook(@ModelAttribute BookCreateDTO bookCreateDto) {
         System.out.println("dto: " + bookCreateDto);
         return "Done";
     }

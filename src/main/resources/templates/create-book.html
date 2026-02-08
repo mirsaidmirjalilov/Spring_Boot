@@ -5,8 +5,8 @@
     <title>Create Book</title>
 </head>
 <body>
-    <form method="post" th:action="@{book/create}">
-        <label><input type="text" name="title" placeholder="Enter title for book"></label>
+    <form method="post" action="/create-book">
+        <label><input type="text" name="name" placeholder="Enter name for book"></label>
         <label><input type="text" name="author" placeholder="Enter author for book"></label>
         <input type="submit" value="Create Book">
     </form>

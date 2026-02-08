@@ -1,4 +1,4 @@
-package com.example.demo.dao;
+package com.example.demo.entity_domain;
 
 import lombok.*;
 
@@ -7,6 +7,7 @@ import lombok.*;
 @ToString
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class Book {
     private Integer id;
     private String name;
