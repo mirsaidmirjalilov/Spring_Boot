@@ -55,7 +55,6 @@ import java.util.concurrent.atomic.AtomicInteger;
         }
 
 
-
         @GetMapping(value = "/todos/{id}")
         public ResponseEntity<Todo> getTodoById(@PathVariable Integer id) {
             Optional<Todo> optionalTodo = todos.stream()
