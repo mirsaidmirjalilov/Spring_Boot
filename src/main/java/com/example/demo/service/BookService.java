@@ -1,4 +1,4 @@
-package com.example.demo.interfacee;
+package com.example.demo.service;
 
 import com.example.demo.dto.BookCreateDTO;
 import com.example.demo.dto.BookResponseDTO;

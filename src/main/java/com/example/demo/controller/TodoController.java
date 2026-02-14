@@ -3,24 +3,16 @@ package com.example.demo.controller;
 import com.example.demo.dto.TodoCreator;
 import com.example.demo.entity_domain.Todo;
 import com.example.demo.exception.DataNotFoundException;
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
-import org.springframework.http.HttpRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
-
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
 
-    /*@Controller
-    @ResponseBody*/
     @RestController
     public class TodoController {
 
@@ -38,16 +30,8 @@ import java.util.concurrent.atomic.AtomicInteger;
             return ResponseEntity.ok(todos);
         }
 
-        // @RequestBody = @ModelAttribute
-//    @PostMapping("/todos")
-//    @ResponseStatus(HttpStatus.CREATED)
-//    public void addTodo(@RequestBody TodoCreator creator){
-//        Todo todo = new Todo(idCounter.incrementAndGet(), creator.title(), creator.priority());
-//        todos.add(todo);
-//    }
-
         @PostMapping("/todos")
-//    @ResponseStatus(HttpStatus.CREATED)
+        /// @ResponseStatus(HttpStatus.CREATED)
         public ResponseEntity<Todo> addTodo(@RequestBody @Valid TodoCreator creator) {
             Todo todo = new Todo(idCounter.incrementAndGet(), creator.title(), creator.priority());
             todos.add(todo);

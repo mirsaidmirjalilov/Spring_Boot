@@ -1,8 +1,8 @@
-package com.example.demo.impl;
+package com.example.demo.service.impl;
 
 import com.example.demo.dto.BookCreateDTO;
 import com.example.demo.dto.BookResponseDTO;
-import com.example.demo.interfacee.BookService;
+import com.example.demo.service.BookService;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 

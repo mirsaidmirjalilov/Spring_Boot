@@ -2,7 +2,7 @@ package com.example.demo.controller;
 
 import com.example.demo.dto.BookCreateDTO;
 import com.example.demo.dto.BookResponseDTO;
-import com.example.demo.interfacee.BookService;
+import com.example.demo.service.BookService;
 import com.example.demo.property.MailingProperty;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
