@@ -17,15 +17,15 @@ public class JwtTokenUtil {
 
     public String generateToken(@NonNull String username) {
         return Jwts.builder()
-                .setSubject(username)
-                .setIssuedAt(new Date())
-                .setIssuer("https://g58.uz")
-                .setExpiration(new Date(System.currentTimeMillis() + 60 * 60 * 24 * 1000))
-                .signWith(singKey(), SignatureAlgorithm.HS256)
+                .subject(username)
+                .issuedAt(new Date())
+                .issuer("https://g58.uz")
+                .expiration(new Date(System.currentTimeMillis() + 60 * 60 * 24 * 1000))
+                .signWith(signKey(), SignatureAlgorithm.HS256)   // algorithm inferred from key
                 .compact();
     }
 
-    private Key singKey() {
+    private Key signKey() {
         Base64.Decoder decoder = Base64.getDecoder();
         byte[] bytes = decoder.decode(SECRET_KEY);
         return Keys.hmacShaKeyFor(bytes);
@@ -37,19 +37,18 @@ public class JwtTokenUtil {
     }
 
     private Claims getClaims(String token) {
-        Claims claims = Jwts.parser()
-                .setSigningKey(singKey())
+        return Jwts.parser()
+                .setSigningKey(signKey())
                 .build()
-                .parseClaimsJws(token)
-                .getBody();
-        return claims;
+                .parseSignedClaims(token)
+                .getPayload();
     }
 
     public boolean isValidToken(String token) {
         try {
             Claims claims = getClaims(token);
             Date expiration = claims.getExpiration();
-            return expiration.after(new Date());
+            return expiration.after(new Date()); /// Is expiration time AFTER current time?
         } catch (Exception e) {
             e.printStackTrace();
         }

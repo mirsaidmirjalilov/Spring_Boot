@@ -3,6 +3,7 @@ package com.example.demo.security;
 import com.example.demo.entity_domain.AuthPermission;
 import com.example.demo.entity_domain.AuthRole;
 import com.example.demo.entity_domain.AuthUser;
+import lombok.Getter;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -11,6 +12,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+@Getter
 public class CustomUserDetails implements UserDetails {
     private final AuthUser authUser;
 
@@ -58,9 +60,5 @@ public class CustomUserDetails implements UserDetails {
     @Override
     public boolean isEnabled() {
         return true;
-    }
-
-    public AuthUser getAuthUser() {
-        return authUser;
     }
 }

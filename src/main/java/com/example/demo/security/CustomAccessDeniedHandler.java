@@ -1,7 +1,6 @@
 package com.example.demo.security;
 
 import com.example.demo.dto.ErrorDto;
-import jakarta.servlet.ServletException;
 import jakarta.servlet.ServletOutputStream;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -12,7 +11,6 @@ import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 
-
 @Component
 public class CustomAccessDeniedHandler implements AccessDeniedHandler {
     private final ObjectMapper objectMapper;
@@ -22,7 +20,7 @@ public class CustomAccessDeniedHandler implements AccessDeniedHandler {
     }
 
     @Override
-    public void handle(HttpServletRequest request, HttpServletResponse response, AccessDeniedException accessDeniedException) throws ServletException, IOException {
+    public void handle(HttpServletRequest request, HttpServletResponse response, AccessDeniedException accessDeniedException) throws IOException {
         accessDeniedException.printStackTrace();
         String errorPath = request.getRequestURI();
         String errorMessage = "Custom...Sizda bu url uchun ROLE mavjud emas."; // accessDeniedException.getMessage();

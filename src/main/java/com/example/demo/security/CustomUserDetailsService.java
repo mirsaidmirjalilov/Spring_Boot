@@ -27,7 +27,7 @@ public class CustomUserDetailsService implements UserDetailsService {
         AuthUser authUser = authUserRepository.findByUsername(username)
                 .orElseThrow(() -> new UsernameNotFoundException("User with username " + username + " not found"));
 
-        var roles = authRoleRepository.findAuthRolesByUserId(Long.valueOf(authUser.getId()));
+        var roles = authRoleRepository.findAuthRolesByUserId(authUser.getId());
         for (AuthRole role : roles) {
             var permissions = authPermissionRepository.findAuthPermissionsByRoleId(Long.valueOf(role.getId()));
             role.setPermissions(permissions);
