@@ -1,25 +1,20 @@
 package com.example.demo.dto;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
-import lombok.Builder;
 import lombok.Getter;
-import lombok.Setter;
-import lombok.ToString;
 
 import java.time.LocalDateTime;
 
 @Getter
-@Setter
-@Builder
-@ToString
 public class ErrorDto {
-    @JsonProperty("error_code")
-    private Integer errorCode;
-    @JsonProperty("error_path")
-    private String errorPath;
-    @JsonProperty("error_body")
-    private Object errorBody;
+    private final String errorMessage;
+    private final String errorPath;
+    private final Integer errorCode;
+    private final LocalDateTime timestamp;
 
-    @Builder.Default
-    private LocalDateTime timestamp = LocalDateTime.now();
+    public ErrorDto(String errorMessage, String errorPath, Integer errorCode) {
+        this.errorMessage = errorMessage;
+        this.errorPath = errorPath;
+        this.errorCode = errorCode;
+        this.timestamp = LocalDateTime.now();
+    }
 }
