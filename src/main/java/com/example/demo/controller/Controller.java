@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 
 @RestController
@@ -25,7 +26,8 @@ public class Controller {
     }
 
     @GetMapping("/sentText")
-    public String sentText(){
-        return String.valueOf(service.sendString());
+    public String sentText() throws ExecutionException, InterruptedException {
+        Future<String> stringFuture = service.sendString();
+        return stringFuture.get();
     }
 }
